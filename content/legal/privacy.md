@@ -62,35 +62,39 @@ Taproom is the store and account service. Production PocketBase is `https://serv
 
 * Email address (lowercased).
 * Linked logins: platform (`pl`) and account id (`it`) for email/Stripe, Discord, itch.io, and Patreon.
-* Optional supporter flags and a JSON `supporter_detail` blob from the last live supporter check.
+* Optional supporter flags on the identity row. The PocketBase schema also has JSON `supporter_detail` and `supporter_checked_at`. We did not find a Taproom TypeScript writer for those two fields.
 * Merge pointers if staff combine accounts. PocketBase `account_changes` is the change log Rise copies from.
 
 **Why:** so you can sign in, keep purchases across logins, and download or activate Cider.
 
 **Third parties**
 
-* Discord, itch.io, and Patreon, when you use those sign-in buttons (OAuth).
+* Discord, itch.io, and Patreon, when you use those sign-in buttons (OAuth). Discord JWTs can include the server role IDs that gate supporter access.
 * Stripe, when you pay or sign in with the email used at checkout.
 
-OAuth dashboard sessions last 7 days (`CTP-AUTH` httpOnly cookie, plus a non-secret `CTP-SIGNED-IN=1` cookie). Email/Stripe dashboard sessions last 90 days.
+OAuth dashboard sessions last 7 days (`CTP-AUTH` httpOnly cookie, plus a non-secret `CTP-SIGNED-IN=1` cookie). Email/Stripe dashboard sessions last 90 days. A Discord OAuth path that mints a client token (not the dashboard session) sets expiry to about 84 days (`60 * 60 * 24 * 7 * 4 * 3` in `oauth/discord/[type].ts`).
 
-A short-lived `signin_attempt` cookie is set when you request an email sign-in code. The PocketBase `magic_links` row stores hashes of that attempt, not the raw secret, plus a hashed code, try count, expiry, and whether it was used.
+The `signin_attempt` cookie lasts 15 minutes (`SIGNIN_ATTEMPT_SECONDS`). The PocketBase `magic_links` row stores hashes of that attempt, not the raw secret, plus a hashed code, try count, expiry, and whether it was used. Purchase and gift magic-link emails say the link expires in 24 hours. A cleanup job deletes expired magic-link rows after a further 48 hours.
 
 ### Purchases and payment
 
 **Held by Stripe, not stored as card numbers in Taproom**
 
 * Card numbers, bank details, and the Stripe customer vault. Checkout uses Stripe Checkout / PaymentIntents.
+* Billing address (`billing_address_collection: 'required'`) and Stripe Tax (`automatic_tax.enabled`). Adaptive pricing is on.
 
 **Stored by us (PocketBase `purchases` and `purchases_unconfirmed`)**
 
 * Email, product key, amount in cents, currency, status (`pending`, `processing`, `completed`, `cancelled`, `failed`, `refunded`).
 * Stripe payment intent id and optional Stripe customer id.
 * Magic-link token fields used to finish first login, and the JWT id after you sign in.
+* JSON `metadata` from checkout: pricing region, IP-derived country, retry/card-country fields, promo and discount ids, gift recipient email and note (up to 280 characters), and timestamps if the buyer confirmed email or beta terms.
 
 **Why:** to take payment, issue a license, send the download email, and show order history.
 
 **Regional pricing.** Taproom reads country from Cloudflare's `CF-IPCountry` header (and similar edge headers) to pick a price tier. Stripe also sees the card country. A mismatch can be stored on the purchase for a retry. Waitlist signups store that country code too.
+
+**Unconfirmed rows.** A cleanup job can delete `purchases_unconfirmed` rows with no successful Stripe payment: pending after 4 hours, processing after 8 hours, failed or cancelled after 24 hours. It does not delete confirmed `purchases`. It skips a row that still has a payment intent until Stripe is checked.
 
 **Premier membership** (`premier_subscriptions`, `premier_payments`)
 
@@ -111,8 +115,11 @@ Emails we found in code: magic-link / sign-in codes, purchase confirmation, gift
 ### Downloads, client activation, and device-link
 
 * Download and OTA routes write to PocketBase `license_user_id_access` (username, global name, event type, license platform, supporter flag, token id, and `accessed_from` IP when the request context has one). Event types include token renewal, dashboard token creation, client heartbeat, OTA check/download, client download, and hardware-id move.
-* Client JWTs can carry a machine id (`HWID`, `cider-hwid-v1`) the app sends, plus username, platform, scopes, product entitlements, and account id. The mint function accepts an IP argument. That IP is not a named JWT claim in `UserJWT`.
+* Client JWTs can carry a machine id (`HWID`, `cider-hwid-v1`) the app sends, plus username, platform, scopes, product entitlements, and account id. Dashboard mint sets expiry to 6 months. The JSON body also returns `user_ip` (the request IP) next to the token. That IP is not a named JWT claim in `UserJWT`.
+* Some installer URLs are signed Google Cloud CDN/GCS links. Some OTA paths sign CloudFront URLs (`CLOUDFRONT_KEY_PAIR_ID`).
+* Client activation stores `license:hwid`, `license:iz-url`, `license:product`, and related keys in the browser for the login handoff.
 * PocketBase `revoked_tokens`: token id, user identifier, bound HWID, presented HWID, reason (for example `hwid-move` or `email-move`).
+* If `MOVE_ALERT_DISCORD_WEBHOOK` is set, a hardware-id move can POST username, token id, truncated HWIDs, and source IP to a Discord webhook. Empty disables it. A failed webhook does not block the request.
 * PocketBase `device_links`: hashed device secret, 8-character user code, product, status, optional grant JSON. Rows are meant to live 10 minutes (`LINK_TTL_MS`). Used so a TV or similar client can be approved from a signed-in browser. Cider for Android device-link does not send an HWID.
 
 ### Cloudflare Turnstile
@@ -129,7 +136,13 @@ PocketBase `staff` (cider.sh emails only) and `staff_audit` (actor, action, targ
 
 ### Lyrics apps (Taproom OAuth for third-party lyrics tools)
 
-PocketBase `app_clients`, `app_auth_requests`, `app_codes`, `app_grants`, `app_refresh_tokens`: app name, owner, redirect URIs, hashed codes/tokens, and the Taproom user ids (`it`, `pl`) that granted access.
+PocketBase `app_clients`, `app_auth_requests`, `app_codes`, `app_grants`, `app_refresh_tokens`: app name, owner, redirect URIs, hashed codes/tokens, and the Taproom user ids (`it`, `pl`) that granted access. Refresh tokens expire after 90 days (`REFRESH_TTL_MS`). A staff sweep deletes expired auth rows.
+
+**Browser storage on Taproom (not PocketBase)**
+
+* `sessionStorage.state:user`: a snapshot of the signed-in JWT claims for the tab.
+* `taproom:overlay`: overlay style plus a token used to talk to Cider on your machine. We did not find code that uploads that token to PocketBase.
+* Overlay and license handoff keys stay in the browser unless you copy a link that includes them.
 
 ## 5. Rise (updates, license checks, Remote, lyrics, Microsoft Store)
 
@@ -143,7 +156,7 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 
 **Updates**
 
-* Version metadata and installer blobs. Google Cloud Storage and Cloud CDN serve files. A valid license is required for some channels (including supporter-only and Premier). We did not find a per-user download history table in Rise for those blobs. Taproom's access log still records OTA and client downloads.
+* Version metadata and installer blobs. Google Cloud Storage and Cloud CDN serve files. Taproom also signs some OTA URLs with CloudFront. A valid license is required for some channels (including supporter-only and Premier). We did not find a per-user download history table in Rise for those blobs. Taproom's access log still records OTA and client downloads.
 
 **Cider Remote / link**
 
@@ -182,7 +195,8 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 * We do not store card PAN or CVC. Stripe does.
 * cider.sh source has no Google Analytics, Plausible, or similar tag.
 * Saki does not keep a general archive of Discord chat. Starboard copies live in Discord. See the bot policy.
-* This audit did not include the Cider desktop/Android client source (`ciderapp/Cider-2`). We cannot say from this run whether the music client stores playback or library data on Cider servers beyond the license, update, Remote, lyrics, and bug-report paths above.
+* This audit did not include the Cider desktop/Android client source (`ciderapp/Cider-2`). We cannot say from this run whether the music client stores playback or library data on Cider servers beyond the license, update, Remote, lyrics, parties, and bug-report paths above.
+* Taproom has no self-serve export or delete API. Requests go to the emails in section 10.
 
 ## 7. Cookies and local storage (summary)
 
@@ -192,9 +206,12 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 | `nuxt-color-mode` | cider.sh localStorage | Theme. |
 | `CTP-AUTH` | taproom.cider.sh | httpOnly session JWT. |
 | `CTP-SIGNED-IN` | taproom.cider.sh | `1` if a session exists. Not the token. |
-| `signin_attempt` | taproom.cider.sh | Short-lived email-code attempt. |
+| `signin_attempt` | taproom.cider.sh | Email-code attempt. 15 minutes. |
 | OAuth state cookie | taproom.cider.sh | Random state for Discord / itch / Patreon redirects. |
 | Cloudflare / Turnstile | taproom.cider.sh checkout and gift flows | Bot check. See Cloudflare's policy. |
+| `sessionStorage.state:user` | taproom.cider.sh | Signed-in JWT snapshot for the tab. |
+| `license:hwid` and related `license:*` keys | taproom.cider.sh localStorage | Client activation handoff. |
+| `taproom:overlay` | taproom.cider.sh localStorage | Overlay style and local Cider API token. |
 
 ## 8. Retention (only where the code says)
 
@@ -202,8 +219,13 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 | --- | --- |
 | Device-link rows | 10 minutes. |
 | Email/Stripe session cookie | 90 days. |
-| OAuth session cookie | 7 days. |
-| Magic-link rows | `expires` field. Used flag after sign-in. |
+| OAuth dashboard session cookie | 7 days. |
+| Discord client-token OAuth path | About 84 days. |
+| Client license JWT | 6 months. |
+| Sign-in attempt cookie | 15 minutes. |
+| Purchase/gift magic-link | 24 hours (email copy and `magic_link_expires`). Expired rows cleaned after a further 48 hours. |
+| Unconfirmed purchases without a successful payment | Pending 4 hours, processing 8 hours, failed/cancelled 24 hours. |
+| Lyrics-app refresh tokens | 90 days. |
 | Cider Remote devices / forget markers | 24 hours. |
 | Cider Remote sessions | 7 days. |
 | Ended listening parties | 7 days. |
@@ -217,13 +239,14 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 
 | Party | Role |
 | --- | --- |
-| Stripe | Payments, customers, subscriptions, invoices, customer portal. |
+| Stripe | Payments, customers, subscriptions, invoices, billing address, Stripe Tax, customer portal. |
 | Cloudflare | cider.sh hosting, Taproom edge IP/country headers, Turnstile. |
 | SMTP provider | Outbound mail. Code default is `smtp.office365.com`. Confirm production. |
-| Discord | OAuth login, community, Saki. |
+| Discord | OAuth login, community, Saki. Optional HWID-move webhook if that env var is set. |
 | itch.io | OAuth login and some purchases. |
 | Patreon | OAuth login and supporter checks. |
-| Google Cloud | Rise compute, Postgres, Cloud Storage, Cloud CDN. |
+| Google Cloud | Rise compute, Postgres, Cloud Storage, Cloud CDN. Taproom signed download URLs. |
+| CloudFront | Some Taproom OTA signed URLs. |
 | GitHub | Staff bug reports and in-app reporter issues. |
 | Microsoft | Microsoft Store licenses (Rise `msft_*` tables). |
 | Apple | MusicKit developer tokens Rise fetches for the app. Apple's own Music privacy policy still applies to playback. |

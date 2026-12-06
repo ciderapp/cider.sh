@@ -27,6 +27,9 @@ test("product privacy names Taproom, Stripe, and PocketBase-backed account data"
   assert.match(privacy, /Stripe/);
   assert.match(privacy, /email/i);
   assert.match(privacy, /license/i);
+  assert.match(privacy, /billing_address_collection/);
+  assert.match(privacy, /CloudFront/);
+  assert.match(privacy, /15 minutes/);
 });
 
 test("learn-more FAQ does not claim a no-data-collection policy", () => {
