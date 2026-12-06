@@ -289,7 +289,7 @@
     {
       title: "Do you collect my data?",
       content:
-        "No! We have a strict no data collection policy. We do not collect any personal data.",
+        "See the Privacy Policy at /legal/privacy for what we collect and why.",
     },
     {
       title: "Is it free to use?",
