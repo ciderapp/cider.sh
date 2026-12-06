@@ -155,7 +155,7 @@ If staff confirm `/report-bug`, GitHub receives the issue they file.
 * Cider's support service deletes a support session 30 days after the last activity in that session. The Discord bot cannot delete support sessions.
 * Sticky-role copies for people who have left are deleted 30 days after they leave.
 * The short-lived records described above expire on their own. They do not control the support session.
-* You can clear some local records with `/deleteactivity`, or by emailing [privacy@cider.sh](mailto:privacy@cider.sh) or [support@cider.sh](mailto:support@cider.sh) with your Discord user ID.
+* You can clear some local records with `/deleteactivity`, or by emailing [support@cider.sh](mailto:support@cider.sh) with your Discord user ID.
 * Local data is kept on systems Cider controls. Access is limited to people who maintain the bot.
 
 ---
@@ -170,7 +170,7 @@ To stop, do not mention the bot, do not use `/ask`, and do not reply in a Saki s
 
 `/deleteactivity` clears timezone, sticky-role, donation, and mini-game records only.
 
-To request deletion, email **[support@cider.sh](mailto:support@cider.sh)** or **[privacy@cider.sh](mailto:privacy@cider.sh)** with the subject `Discord Data Deletion Request - [Your Discord User ID]`, or open a ticket in the [Cider Collective Discord](https://discord.gg/applemusic).
+To request deletion, email **[support@cider.sh](mailto:support@cider.sh)** with the subject `Discord Data Deletion Request - [Your Discord User ID]`, or open a ticket in the [Cider Collective Discord](https://discord.gg/applemusic).
 
 `/deleteactivity` takes effect right away for those local records. Email and tickets are usually handled within 72 hours, and within 30 days. Deleting a support session has to be done by Cider staff on the support service. The Discord bot cannot delete support sessions.
 
@@ -186,8 +186,7 @@ We may update this page when the bot, the law, or Discord's rules change. The "L
 
 If you have questions about this Privacy Policy or how we handle data, please contact us:
 
-* **Privacy:** [privacy@cider.sh](mailto:privacy@cider.sh)
-* **Support:** [support@cider.sh](mailto:support@cider.sh)
+* **Privacy and support:** [support@cider.sh](mailto:support@cider.sh)
 * **This policy:** [https://cider.sh/legal/bot-privacy](https://cider.sh/legal/bot-privacy)
 * **Community Discord:** [https://discord.gg/applemusic](https://discord.gg/applemusic)
 * **Organization:** Cider Collective

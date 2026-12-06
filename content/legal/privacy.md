@@ -18,9 +18,7 @@ For Saki and other Cider Discord bots, see the [Discord Bot Privacy Policy](/leg
 
 **Controller:** Cider Collective
 
-**Privacy:** [privacy@cider.sh](mailto:privacy@cider.sh)
-
-**Support:** [support@cider.sh](mailto:support@cider.sh)
+**Contact:** [support@cider.sh](mailto:support@cider.sh)
 
 **Website:** [https://cider.sh](https://cider.sh)
 
@@ -108,15 +106,13 @@ PocketBase `gifts`: buyer email, optional signed-in identity, recipient email, o
 
 ### Magic-link login and mail
 
-Taproom sends mail with nodemailer. The code defaults `SMTP_HOST` to `smtp.office365.com` (port 587). Production may override `SMTP_HOST` / `SMTP_USER`. Confirm the live SMTP host before treating Microsoft 365 as certain.
-
-Emails we found in code: magic-link / sign-in codes, purchase confirmation, gift delivery and receipts, waitlist launch mail.
+Taproom sends transactional mail through Resend: magic-link / sign-in codes, purchase confirmation, gift delivery and receipts, and waitlist launch mail.
 
 ### Downloads, client activation, and device-link
 
 * Download and OTA routes write to PocketBase `license_user_id_access` (username, global name, event type, license platform, supporter flag, token id, and `accessed_from` IP when the request context has one). Event types include token renewal, dashboard token creation, client heartbeat, OTA check/download, client download, and hardware-id move.
 * Client JWTs can carry a machine id (`HWID`, `cider-hwid-v1`) the app sends, plus username, platform, scopes, product entitlements, and account id. Dashboard mint sets expiry to 6 months. The JSON body also returns `user_ip` (the request IP) next to the token. That IP is not a named JWT claim in `UserJWT`.
-* Some installer URLs are signed Google Cloud CDN/GCS links. Some OTA paths sign CloudFront URLs (`CLOUDFRONT_KEY_PAIR_ID`).
+* Installer and OTA files are served with signed Google Cloud Storage / Cloud CDN URLs.
 * Client activation stores `license:hwid`, `license:iz-url`, `license:product`, and related keys in the browser for the login handoff.
 * PocketBase `revoked_tokens`: token id, user identifier, bound HWID, presented HWID, reason (for example `hwid-move` or `email-move`).
 * If `MOVE_ALERT_DISCORD_WEBHOOK` is set, a hardware-id move can POST username, token id, truncated HWIDs, and source IP to a Discord webhook. Empty disables it. A failed webhook does not block the request.
@@ -156,7 +152,7 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 
 **Updates**
 
-* Version metadata and installer blobs. Google Cloud Storage and Cloud CDN serve files. Taproom also signs some OTA URLs with CloudFront. A valid license is required for some channels (including supporter-only and Premier). We did not find a per-user download history table in Rise for those blobs. Taproom's access log still records OTA and client downloads.
+* Version metadata and installer blobs. Google Cloud Storage and Cloud CDN serve files with signed URLs. A valid license is required for some channels (including supporter-only and Premier). We did not find a per-user download history table in Rise for those blobs. Taproom's access log still records OTA and client downloads.
 
 **Cider Remote / link**
 
@@ -184,7 +180,7 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 **Support sessions (Saki's backend)**
 
 * Rise exposes `/api/v1/support/sessions`. Rows live in `rag_sessions` / `rag_messages` (title, metadata, message role and content). Rise counts those rows as support cases. The [bot policy](/legal/bot-privacy) describes how Saki uses a language model on computers Cider controls, that the model is used only to answer the question, and that messages are not used to train models.
-* This Rise branch has no `DELETE` job for `rag_sessions`. The bot policy's 30-day support-session deletion is documented for the owner to confirm against production jobs that may live outside this repo.
+* The bot policy states that a support session is deleted 30 days after last activity. That delete is not in this Rise `gcp` branch yet. A separate Rise job is being added for it. The 30-day statement depends on that job shipping.
 
 **Metrics**
 
@@ -231,7 +227,7 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 | Ended listening parties | 7 days. |
 | Hidden lyrics avatars | 30 days. |
 | Sticky-role copies (Saki) | 30 days after leave. See bot policy. |
-| Saki support sessions | Bot policy says 30 days after last activity. Not implemented as a delete in Rise `gcp` as of this audit. |
+| Saki support sessions | 30 days after last activity (bot policy). Depends on a Rise delete job that is being added separately. |
 | Purchases, gifts, Premier, accounts, access logs, revoked tokens | No expiry job found. Kept while the account/order exists, unless staff or a deletion request changes them. |
 | Stripe records | Stripe's retention. |
 
@@ -241,12 +237,11 @@ Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`).
 | --- | --- |
 | Stripe | Payments, customers, subscriptions, invoices, billing address, Stripe Tax, customer portal. |
 | Cloudflare | cider.sh hosting, Taproom edge IP/country headers, Turnstile. |
-| SMTP provider | Outbound mail. Code default is `smtp.office365.com`. Confirm production. |
+| Resend | Transactional email (magic links, purchase and gift mail, waitlist). |
 | Discord | OAuth login, community, Saki. Optional HWID-move webhook if that env var is set. |
 | itch.io | OAuth login and some purchases. |
 | Patreon | OAuth login and supporter checks. |
-| Google Cloud | Rise compute, Postgres, Cloud Storage, Cloud CDN. Taproom signed download URLs. |
-| CloudFront | Some Taproom OTA signed URLs. |
+| Google Cloud | Rise compute, Postgres, Cloud Storage, Cloud CDN. Signed download and OTA URLs. |
 | GitHub | Staff bug reports and in-app reporter issues. |
 | Microsoft | Microsoft Store licenses (Rise `msft_*` tables). |
 | Apple | MusicKit developer tokens Rise fetches for the app. Apple's own Music privacy policy still applies to playback. |
@@ -257,7 +252,7 @@ We did not find code that sells your data or that sends support questions to an 
 
 You can ask to see, correct, or delete personal data we hold, subject to law (including GDPR, CCPA for California residents, and LGPD for residents of Brazil).
 
-Email [privacy@cider.sh](mailto:privacy@cider.sh) or [support@cider.sh](mailto:support@cider.sh). For Discord bot data, include your Discord user ID (see the [bot policy](/legal/bot-privacy)). For Taproom, include the account email.
+Email [support@cider.sh](mailto:support@cider.sh). For Discord bot data, include your Discord user ID (see the [bot policy](/legal/bot-privacy)). For Taproom, include the account email.
 
 We will need enough information to match the request to an account. We may refuse a request that the law allows us to refuse (for example records we must keep for a paid license, fraud, or a legal duty). We do not charge a fee unless a request is excessive.
 

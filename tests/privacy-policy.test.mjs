@@ -28,7 +28,8 @@ test("product privacy names Taproom, Stripe, and PocketBase-backed account data"
   assert.match(privacy, /email/i);
   assert.match(privacy, /license/i);
   assert.match(privacy, /billing_address_collection/);
-  assert.match(privacy, /CloudFront/);
+  assert.match(privacy, /Resend/);
+  assert.doesNotMatch(privacy, /CloudFront/);
   assert.match(privacy, /15 minutes/);
 });
 
@@ -36,4 +37,11 @@ test("learn-more FAQ does not claim a no-data-collection policy", () => {
   const learnMore = readFileSync(join(root, "app/pages/learn-more.vue"), "utf8");
   assert.doesNotMatch(learnMore, /strict no data collection/i);
   assert.match(learnMore, /\/legal\/privacy/);
+});
+
+test("legal pages use support@cider.sh and do not mention privacy@cider.sh", () => {
+  assert.match(privacy, /support@cider\.sh/);
+  assert.match(bot, /support@cider\.sh/);
+  assert.doesNotMatch(privacy, /privacy@cider\.sh/);
+  assert.doesNotMatch(bot, /privacy@cider\.sh/);
 });
