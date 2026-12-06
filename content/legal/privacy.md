@@ -1,171 +1,250 @@
 ---
 title: "Privacy Policy"
-description: "Know which data we collect"
+description: "What Cider stores when you use cider.sh, Taproom, Cider clients, and related services."
+date: 2026-12-06
 ---
 
-# Privacy Policy for Cider and Cider Related Projects
+# Privacy Policy
 
-This Application collects some Personal Data from its Users.
+**Last updated:** 6 December 2026
 
-This document contains a section dedicated to Californian, and Brazilian consumers and their privacy rights. Additionally, this document can be printed using the print button in any modern browser.
+This page describes personal data Cider Collective ("Cider", "we", "us") stores when you use our websites, store, apps, and related services. It is based on the code that runs those services, not on a generic template.
 
-Owner and Data Controller: Cider Collective
+Music services you connect in the app (Apple Music and any other provider) have their own policies. This page does not cover what those companies collect.
 
-Owner contact email: [development@cider.sh](mailto:development@cider.sh)
+For Saki and other Cider Discord bots, see the [Discord Bot Privacy Policy](/legal/bot-privacy). That page is the detailed record of support, starboard, sticky roles, and safety tools.
 
-NOTE: This document does not contain the data collected by music providers ex. Apple, Spotify, YouTube(Google) you should look up those privacy holders in regards to their policys.
+## 1. Who we are and how to reach us
 
-> **Discord Bot Privacy Policy:** For information regarding data collection, Privileged Intents (Guild Members, Message Content), and data deletion requests for Saki and our Discord bots, please refer to our [Discord Bot Privacy Policy](/legal/bot-privacy).
+**Controller:** Cider Collective
 
-Types of Data collected
-Among the types of Personal Data that this Application collects, by itself or through third parties, there are: App Diagnostics/Crash Logs.
+**Privacy:** [privacy@cider.sh](mailto:privacy@cider.sh)
 
-Complete details on each type of Personal Data collected are provided in the dedicated sections of this privacy policy or by specific explanation texts displayed before the Data collection. Personal Data may be freely provided by the User, or, in the case of Usage Data, collected automatically when using this Application. Unless specified otherwise, all Data requested by this Application is mandatory and failure to provide this Data may make it impossible for this Application to provide its services. In cases where this Application specifically states that some Data is not mandatory, Users are free not to communicate this Data without consequences to the availability or the functioning of the Service. Users who are uncertain about which Personal Data is mandatory are welcome to contact the Owner. Any use of Cookies – or other tracking tools – by this Application or by the owners of third-party services used by this Application serves the purpose of providing the Service required by the User, in addition to any other purposes described in the present document and the Cookie Policy, if available.
+**Support:** [support@cider.sh](mailto:support@cider.sh)
 
-Users are responsible for any third-party Personal Data obtained, published or shared through this Application and confirm that they have the third party's consent to provide the Data to the Owner.
+**Website:** [https://cider.sh](https://cider.sh)
 
-Mode and place of processing the Data Methods of processing The Owner takes appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. The Data processing is carried out using computers and/or IT-enabled tools, following organizational procedures and modes strictly related to the purposes indicated. In addition to the Owner, in some cases, the Data may be accessible to certain types of persons in charge, involved with the operation of this Application (administration, sales, marketing, legal, system administration) or external parties (such as third-party technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, if necessary, as Data Processors by the Owner. The updated list of these parties may be requested from the Owner at any time.
+**Store:** [https://taproom.cider.sh](https://taproom.cider.sh)
 
-Legal basis of processing The Owner may process Personal Data relating to Users if one of the following applies:
+## 2. Services this policy covers
 
-Users have given their consent for one or more specific purposes. Note: Under some legislations, the Owner may be allowed to process Personal Data until the User objects to such processing (“opt-out”), without having to rely on consent or any other of the following legal bases. This, however, does not apply, whenever the processing of Personal Data is subject to European data protection law; provision of Data is necessary for the performance of an agreement with the User and/or for any pre-contractual obligations thereof; processing is necessary for compliance with a legal obligation to which the Owner is subject; processing is related to a task that is carried out in the public interest or in the exercise of official authority vested in the Owner; processing is necessary for the purposes of the legitimate interests pursued by the Owner or by a third party. In any case, the Owner will gladly help to clarify the specific legal basis that applies to the processing, and in particular whether the provision of Personal Data is a statutory or contractual requirement, or a requirement necessary to enter into a contract.
+| Service | What it is |
+| --- | --- |
+| cider.sh | Public website (this site). Hosted on Cloudflare Pages. |
+| Taproom | Account, purchases, downloads, licenses, gifting, device-link, Premier membership. |
+| PocketBase | Database Taproom uses in production at `services-connect.cidercollective.dev`. |
+| Rise | Update distribution, license checks, lyrics, Cider Remote link, Microsoft Store licensing, in-app bug reports, and the support-session backend Saki talks to. |
+| Saki | Discord support bot. Details are on the [bot policy](/legal/bot-privacy). |
 
-Place The Data is processed at the Owner's operating offices and in any other places where the parties involved in the processing are located.
+Taproom's footer links here (`https://cider.sh/legal/privacy`). Taproom does not have its own privacy page.
 
-Depending on the User's location, data transfers may involve transferring the User's Data to a country other than their own. To find out more about the place of processing of such transferred Data, Users can check the section containing details about the processing of Personal Data.
+## 3. cider.sh (this website)
 
-Users are also entitled to learn about the legal basis of Data transfers to a country outside the European Union or to any international organization governed by public international law or set up by two or more countries, such as the UN, and about the security measures taken by the Owner to safeguard their Data.
+We did not find analytics, ads, or a first-party account system in this site's code.
 
-If any such transfer takes place, Users can find out more by checking the relevant sections of this document or inquire with the Owner using the information provided in the contact section.
+**What can be stored in your browser**
 
-Retention time Personal Data shall be processed and stored for as long as required by the purpose they have been collected for.
+* `i18n_redirected`: a cookie set by the language module so the site remembers a locale. Live responses set it with `SameSite=Lax` and a one-year expiry.
+* `nuxt-color-mode`: a localStorage key for light or dark theme. The site defaults to dark.
 
-Therefore:
+**What we process to serve the site**
 
-Personal Data collected for purposes related to the performance of a contract between the Owner and the User shall be retained until such contract has been fully performed. Personal Data collected for the purposes of the Owner’s legitimate interests shall be retained as long as needed to fulfil such purposes. Users may find specific information regarding the legitimate interests pursued by the Owner within the relevant sections of this document or by contacting the Owner. The Owner may be allowed to retain Personal Data for a longer period whenever the User has given consent to such processing, as long as such consent is not withdrawn. Furthermore, the Owner may be obliged to retain Personal Data for a longer period whenever required to do so for the performance of a legal obligation or upon order of an authority.
+* Cloudflare receives the request in order to host and deliver pages. Standard edge request data (including IP address) is visible to Cloudflare as the host. This repo does not set a Cloudflare log retention period.
+* Changelog pages fetch public release notes from Rise. That call does not send a Taproom account.
 
-Once the retention period expires, Personal Data shall be deleted. Therefore, the right of access, the right to erasure, the right to rectification and the right to data portability cannot be enforced after expiration of the retention period.
+## 4. Taproom accounts, purchases, and licenses
 
-The purposes of processing The Data concerning the User is collected to allow the Owner to provide its Service, comply with its legal obligations, respond to enforcement requests, protect its rights and interests (or those of its Users or third parties), detect any malicious or fraudulent activity, as well as the following: Infrastructure monitoring and Beta Testing.
+Taproom is the store and account service. Production PocketBase is `https://services-connect.cidercollective.dev`. Field names below come from Taproom types and PocketBase provision scripts. We did not log into the live PocketBase dashboard.
 
-For specific information about the Personal Data used for each purpose, the User may refer to the section “Detailed information on the processing of Personal Data”.
+### Email and account
 
-Detailed information on the processing of Personal Data is collected for the following purposes and using the following services:
+**Stored by us (PocketBase `accounts`, `account_identities`)**
 
-Beta Testing Infrastructure monitoring The rights of Users may exercise certain rights regarding their Data processed by the Owner.
+* Email address (lowercased).
+* Linked logins: platform (`pl`) and account id (`it`) for email/Stripe, Discord, itch.io, and Patreon.
+* Optional supporter flags and a JSON `supporter_detail` blob from the last live supporter check.
+* Merge pointers if staff combine accounts. PocketBase `account_changes` is the change log Rise copies from.
 
-In particular, Users have the right to do the following:
+**Why:** so you can sign in, keep purchases across logins, and download or activate Cider.
 
-Withdraw their consent at any time. Users have the right to withdraw consent where they have previously given their consent to the processing of their Personal Data. Object to processing of their Data. Users have the right to object to the processing of their Data if the processing is carried out on a legal basis other than consent. Further details are provided in the dedicated section below. Access their Data. Users have the right to learn if Data is being processed by the Owner, obtain disclosure regarding certain aspects of the processing and obtain a copy of the Data undergoing processing. Verify and seek rectification. Users have the right to verify the accuracy of their Data and ask for it to be updated or corrected. Restrict the processing of their Data. Users have the right, under certain circumstances, to restrict the processing of their Data. In this case, the Owner will not process their Data for any purpose other than storing it. Have their Personal Data deleted or otherwise removed. Users have the right, under certain circumstances, to obtain the erasure of their Data from the Owner. Receive their Data and have it transferred to another controller. Users have the right to receive their Data in a structured, commonly used and machine readable format and, if technically feasible, to have it transmitted to another controller without any hindrance. This provision is applicable provided that the Data is processed by automated means and that the processing is based on the User's consent, on a contract which the User is part of or on pre-contractual obligations thereof. Lodge a complaint. Users have the right to bring a claim before their competent data protection authority. Details about the right to object to processing Where Personal Data is processed for a public interest, in the exercise of an official authority vested in the Owner or for the purposes of the legitimate interests pursued by the Owner, Users may object to such processing by providing a ground related to their particular situation to justify the objection.
+**Third parties**
 
-Users must know that, however, should their Personal Data be processed for direct marketing purposes, they can object to that processing at any time without providing any justification. To learn, whether the Owner is processing Personal Data for direct marketing purposes, Users may refer to the relevant sections of this document.
+* Discord, itch.io, and Patreon, when you use those sign-in buttons (OAuth).
+* Stripe, when you pay or sign in with the email used at checkout.
 
-How to exercise these rights Any requests to exercise User rights can be directed to the Owner through the contact details provided in this document. These requests can be exercised free of charge and will be addressed by the Owner as early as possible and always within one month.
+OAuth dashboard sessions last 7 days (`CTP-AUTH` httpOnly cookie, plus a non-secret `CTP-SIGNED-IN=1` cookie). Email/Stripe dashboard sessions last 90 days.
 
-Additional information about Data collection and processing Legal action The User's Personal Data may be used for legal purposes by the Owner in Court or in the stages leading to possible legal action arising from improper use of this Application or the related Services. The User declares to be aware that the Owner may be required to reveal personal data upon request of public authorities.
+A short-lived `signin_attempt` cookie is set when you request an email sign-in code. The PocketBase `magic_links` row stores hashes of that attempt, not the raw secret, plus a hashed code, try count, expiry, and whether it was used.
 
-Additional information about User's Personal Data In addition to the information contained in this privacy policy, this Application may provide the User with additional and contextual information concerning particular Services or the collection and processing of Personal Data upon request.
+### Purchases and payment
 
-System logs and maintenance For operation and maintenance purposes, this Application and any third-party services may collect files that record interaction with this Application (System logs) use other Personal Data (such as the IP Address) for this purpose.
+**Held by Stripe, not stored as card numbers in Taproom**
 
-Information not contained in this policy More details concerning the collection or processing of Personal Data may be requested from the Owner at any time. Please see the contact information at the beginning of this document.
+* Card numbers, bank details, and the Stripe customer vault. Checkout uses Stripe Checkout / PaymentIntents.
 
-How “Do Not Track” requests are handled This Application does not support “Do Not Track” requests. To determine whether any of the third-party services it uses honor the “Do Not Track” requests, please read their privacy policies.
+**Stored by us (PocketBase `purchases` and `purchases_unconfirmed`)**
 
-Changes to this privacy policy The Owner reserves the right to make changes to this privacy policy at any time by notifying its Users on this page and possibly within this Application and/or - as far as technically and legally feasible - sending a notice to Users via any contact information available to the Owner. It is strongly recommended to check this page often, referring to the date of the last modification listed at the bottom.
+* Email, product key, amount in cents, currency, status (`pending`, `processing`, `completed`, `cancelled`, `failed`, `refunded`).
+* Stripe payment intent id and optional Stripe customer id.
+* Magic-link token fields used to finish first login, and the JWT id after you sign in.
 
-Should the changes affect processing activities performed on the basis of the User’s consent, the Owner shall collect new consent from the User, where required.
+**Why:** to take payment, issue a license, send the download email, and show order history.
 
-Information for Californian consumers This part of the document integrates with and supplements the information contained in the rest of the privacy policy and is provided by the business running this Application and, if the case may be, its parent, subsidiaries and affiliates (for the purposes of this section referred to collectively as “we”, “us”, “our”).
+**Regional pricing.** Taproom reads country from Cloudflare's `CF-IPCountry` header (and similar edge headers) to pick a price tier. Stripe also sees the card country. A mismatch can be stored on the purchase for a retry. Waitlist signups store that country code too.
 
-The provisions contained in this section apply to all Users who are consumers residing in the state of California, United States of America, according to "The California Consumer Privacy Act of 2018" (Users are referred to below, simply as “you”, “your”, “yours”), and, for such consumers, these provisions supersede any other possibly divergent or conflicting provisions contained in the privacy policy.
+**Premier membership** (`premier_subscriptions`, `premier_payments`)
 
-This part of the document uses the term “personal information“ as it is defined in The California Consumer Privacy Act (CCPA).
+* Identity key (email or `discord:` / `itch:` / `patreon:` plus id), billing email, Stripe customer/subscription/price ids, status as Stripe sends it, period dates, cancel-at-period-end, and paid invoice rows (amount, currency, period, whether reversed).
 
-Categories of personal information collected, disclosed or sold In this section we summarize the categories of personal information that we've collected, disclosed or sold and the purposes thereof. You can read about these activities in detail in the section titled “Detailed information on the processing of Personal Data” within this document.
+Staff can cancel Premier in Taproom. Refunds are made in Stripe, not in Taproom's cancel route.
 
-Information we collect: the categories of personal information we collect We have collected the following categories of personal information about you: internet information.
+### Gifting
 
-We will not collect additional categories of personal information without notifying you.
+PocketBase `gifts`: buyer email, optional signed-in identity, recipient email, optional note, gift code, product, status, Stripe payment intent id, and redemption email/purchase id. Gift claim and checkout use Cloudflare Turnstile.
 
-How we collect information: what are the sources of the personal information we collect? We collect the above mentioned categories of personal information, either directly or indirectly, from you when you use this Application.
+### Magic-link login and mail
 
-For example, you directly provide your personal information when you submit requests via any forms on this Application. You also provide personal information indirectly when you navigate this Application, as personal information about you is automatically observed and collected. Finally, we may collect your personal information from third parties that work with us in connection with the Service or with the functioning of this Application and features thereof.
+Taproom sends mail with nodemailer. The code defaults `SMTP_HOST` to `smtp.office365.com` (port 587). Production may override `SMTP_HOST` / `SMTP_USER`. Confirm the live SMTP host before treating Microsoft 365 as certain.
 
-How we use the information we collect: sharing and disclosing of your personal information with third parties for a business purpose We may disclose the personal information we collect about you to a third party for business purposes. In this case, we enter a written agreement with such third party that requires the recipient to both keep the personal information confidential and not use it for any purpose(s) other than those necessary for the performance of the agreement.
+Emails we found in code: magic-link / sign-in codes, purchase confirmation, gift delivery and receipts, waitlist launch mail.
 
-We may also disclose your personal information to third parties when you explicitly ask or authorize us to do so, in order to provide you with our Service.
+### Downloads, client activation, and device-link
 
-To find out more about the purposes of processing, please refer to the relevant section of this document.
+* Download and OTA routes write to PocketBase `license_user_id_access` (username, global name, event type, license platform, supporter flag, token id, and `accessed_from` IP when the request context has one). Event types include token renewal, dashboard token creation, client heartbeat, OTA check/download, client download, and hardware-id move.
+* Client JWTs can carry a machine id (`HWID`, `cider-hwid-v1`) the app sends, plus username, platform, scopes, product entitlements, and account id. The mint function accepts an IP argument. That IP is not a named JWT claim in `UserJWT`.
+* PocketBase `revoked_tokens`: token id, user identifier, bound HWID, presented HWID, reason (for example `hwid-move` or `email-move`).
+* PocketBase `device_links`: hashed device secret, 8-character user code, product, status, optional grant JSON. Rows are meant to live 10 minutes (`LINK_TTL_MS`). Used so a TV or similar client can be approved from a signed-in browser. Cider for Android device-link does not send an HWID.
 
-Sale of your personal information For our purposes, the word “sale” means any “selling, renting, releasing, disclosing, disseminating, making available, transferring or otherwise communicating orally, in writing, or by electronic means, a consumer's personal information by the business to another business or a third party, for monetary or other valuable consideration”.
+### Cloudflare Turnstile
 
-This means that, for example, a sale can happen whenever an application runs ads, or makes statistical analyses on the traffic or views, or simply because it uses tools such as social network plugins and the like.
+Checkout, gift purchase, and gift email-claim send a Turnstile token. Taproom verifies it with Cloudflare (`challenges.cloudflare.com/turnstile/v0/siteverify`) and may pass the visitor IP as `remoteip`. Turnstile is not used on Stripe webhooks.
 
-Your right to opt out of the sale of personal information You have the right to opt out of the sale of your personal information. This means that whenever you request us to stop selling your data, we will abide by your request. Such requests can be made freely, at any time, without submitting any verifiable request, simply by following the instructions below.
+### Waitlist
 
-Instructions to opt out of the sale of personal information If you’d like to know more, or exercise your right to opt out in regard to all the sales carried out by this Application, both online and offline, you can contact us for further information using the contact details provided in this document.
+PocketBase `product_waitlist`: email, product, country (from the edge header), optional source/UTM string, notified flag. Rate-limited by IP in process memory (5 per 10 minutes). The IP itself is not a waitlist field.
 
-What are the purposes for which we use your personal information? We may use your personal information to allow the operational functioning of this Application and features thereof (“business purposes”). In such cases, your personal information will be processed in a fashion necessary and proportionate to the business purpose for which it was collected, and strictly within the limits of compatible operational purposes.
+### Staff tools
 
-We may also use your personal information for other reasons such as for commercial purposes (as indicated within the section “Detailed information on the processing of Personal Data” within this document), as well as for complying with the law and defending our rights before the competent authorities where our rights and interests are threatened or we suffer an actual damage.
+PocketBase `staff` (cider.sh emails only) and `staff_audit` (actor, action, target, JSON details) record customer email changes, grants, Premier moves/cancels, and promo codes.
 
-We will not use your personal information for different, unrelated, or incompatible purposes without notifying you.
+### Lyrics apps (Taproom OAuth for third-party lyrics tools)
 
-Your California privacy rights and how to exercise them The right to know and to portability You have the right to request that we disclose to you:
+PocketBase `app_clients`, `app_auth_requests`, `app_codes`, `app_grants`, `app_refresh_tokens`: app name, owner, redirect URIs, hashed codes/tokens, and the Taproom user ids (`it`, `pl`) that granted access.
 
-The categories and sources of the personal information that we collect about you, the purposes for which we use your information and with whom such information is shared; in case of sale of personal information or disclosure for a business purpose, two separate lists where we disclose: for sales, the personal information categories purchased by each category of recipient; and for disclosures for a business purpose, the personal information categories obtained by each category of recipient. The disclosure described above will be limited to the personal information collected or used over the past 12 months.
+## 5. Rise (updates, license checks, Remote, lyrics, Microsoft Store)
 
-If we deliver our response electronically, the information enclosed will be "portable", i.e. delivered in an easily usable format to enable you to transmit the information to another entity without hindrance – provided that this is technically feasible.
+Rise runs on Google Cloud (this audit used the `gcp` branch of `ciderapp/rise`). It talks to Postgres, Google Cloud Storage / Cloud CDN for installers, and Taproom for "is this license still valid?"
 
-The right to request the deletion of your personal information You have the right to request that we delete any of your personal information, subject to exceptions set forth by the law (such as, including but not limited to, where the information is used to identify and repair errors on this Application, to detect security incidents and protect against fraudulent or illegal activities, to exercise certain rights etc.).
+**License token checks**
 
-If no legal exception applies, as a result of exercising your right, we will delete your personal information and direct any of our service providers to do so.
+* Rise verifies Taproom-signed client tokens. Flagged or rejected builds can be logged with license id, platform, build hash/signer, and IP (`token_v2_routes.go`).
+* Rate limits for those routes key on license id, or on IP if there is no token.
+* Rise copies Taproom account email and login identities into its own account-sync tables so clients keep working if Taproom is briefly down.
 
-How to exercise your rights To exercise the rights described above, you need to submit your verifiable request to us by contacting us via the details provided in this document.
+**Updates**
 
-For us to respond to your request, it’s necessary that we know who you are. Therefore, you can only exercise the above rights by making a verifiable request which must: Provide sufficient information that allows us to reasonably verify you are the person about whom we collected personal information or an authorized representative; describe your request with sufficient detail that allows us to properly understand, evaluate, and respond to it. We will not respond to any request if we are unable to verify your identity and therefore confirm the personal information in our possession actually relates to you.
+* Version metadata and installer blobs. Google Cloud Storage and Cloud CDN serve files. A valid license is required for some channels (including supporter-only and Premier). We did not find a per-user download history table in Rise for those blobs. Taproom's access log still records OTA and client downloads.
 
-If you cannot personally submit a verifiable request, you can authorize a person registered with the California Secretary of State to act on your behalf.
+**Cider Remote / link**
 
-If you are an adult, you can make a verifiable request on behalf of a minor under your parental authority.
+* Postgres stores device id, device name, platform, app version, last seen times, playback session JSON, and an Apple ID fingerprint (bytes). Device rows and forget markers last 24 hours. Session rows last 7 days (`link_repository.go`).
 
-You can submit a maximum number of 2 requests over a period of 12 months.
+**Listening parties**
 
-How and when we are expected to handle your request We will confirm receipt of your verifiable request within 10 days and provide information about how we will process your request.
+* Postgres `listening_parties` and `listening_party_members` store the Taproom account id of the host and members, a party name, invite code, roles, join and leave times, and kick or ban flags.
+* Live queue and playback sit in Rise process memory. A queue snapshot can be written for crash forensics and is not used to restore a party.
+* Ended party rows (and their members) are deleted after 7 days (`main.go`).
 
-We will respond to your request within 45 days of its receipt. Should we need more time, we will explain to you the reasons why, and how much more time we need. In this regard, please note that we may take up to 90 days to fulfil your request.
+**Microsoft Store**
 
-Our disclosure(s) will cover the preceding 12 month period.
+* Postgres `MsftLicense` (store user id, product, trial flag, dates), `MsftDeviceActivation` (hardware id, first/last active), blacklisted hardware ids, and revoked store tokens.
 
-Should we deny your request, we will explain you the reasons behind our denial.
+**Lyrics**
 
-We do not charge a fee to process or respond to your verifiable request unless such request is manifestly unfounded or excessive. In such cases, we may charge a reasonable fee, or refuse to act on the request. In either case, we will communicate our choices and explain the reasons behind it.
+* Cached lyrics and translations, plus user-submitted lyrics (`submitterId`, optional platform, track metadata, TTML). Some translations are produced on Cider-controlled systems. This policy does not name internal model software.
+* Contributor profiles (including avatars). Hidden avatars are purged after 30 days.
 
-Information for Users residing in Brazil This part of the document integrates with and supplements the information contained in the rest of the privacy policy and is provided by the entity running this Application and, if the case may be, its parent, subsidiaries and affiliates (for the purposes of this section referred to collectively as “we”, “us”, “our”). The provisions contained in this section apply to all Users who reside in Brazil, according to the "Lei Geral de Proteção de Dados" (Users are referred to below, simply as “you”, “your”, “yours”). For such Users, these provisions supersede any other possibly divergent or conflicting provisions contained in the privacy policy. This part of the document uses the term “personal information“ as it is defined in the Lei Geral de Proteção de Dados (LGPD).
+**In-app bug reports**
 
-The grounds on which we process your personal information We can process your personal information solely if we have a legal basis for such processing. Legal bases are as follows:
+* Title, body, category, client info, optional Taproom id, optional HWID, screenshots (Google Cloud Storage), and a GitHub issue if staff file it. No email field on that row. Screenshot and log size limits are in Rise. Duplicate reports are grouped for 14 days.
 
-your consent to the relevant processing activities; compliance with a legal or regulatory obligation that lies with us; the carrying out of public policies provided in laws or regulations or based on contracts, agreements and similar legal instruments; studies conducted by research entities, preferably carried out on anonymized personal information; the carrying out of a contract and its preliminary procedures, in cases where you are a party to said contract; the exercising of our rights in judicial, administrative or arbitration procedures; protection or physical safety of yourself or a third party; the protection of health – in procedures carried out by health entities or professionals; our legitimate interests, provided that your fundamental rights and liberties do not prevail over such interests; and credit protection. To find out more about the legal bases, you can contact us at any time using the contact details provided in this document.
+**Support sessions (Saki's backend)**
 
-Categories of personal information processed To find out what categories of your personal information are processed, you can read the section titled “Detailed information on the processing of Personal Data” within this document.
+* Rise exposes `/api/v1/support/sessions`. Rows live in `rag_sessions` / `rag_messages` (title, metadata, message role and content). Rise counts those rows as support cases. The [bot policy](/legal/bot-privacy) describes how Saki uses a language model on computers Cider controls, that the model is used only to answer the question, and that messages are not used to train models.
+* This Rise branch has no `DELETE` job for `rag_sessions`. The bot policy's 30-day support-session deletion is documented for the owner to confirm against production jobs that may live outside this repo.
 
-Why we process your personal information To find out why we process your personal information, you can read the sections titled “Detailed information on the processing of Personal Data” and “The purposes of processing” within this document.
+**Metrics**
 
-Your Brazilian privacy rights, how to file a request and our response to your requests Your Brazilian privacy rights You have the right to:
+* Prometheus request metrics (path, status, duration). Link metrics are gauges and counters, not a user profile store.
 
-obtain confirmation of the existence of processing activities on your personal information; access to your personal information; have incomplete, inaccurate or outdated personal information rectified; obtain the anonymization, blocking or elimination of your unnecessary or excessive personal information, or of information that is not being processed in compliance with the LGPD; obtain information on the possibility to provide or deny your consent and the consequences thereof; obtain information about the third parties with whom we share your personal information; obtain, upon your express request, the portability of your personal information (except for anonymized information) to another service or product provider, provided that our commercial and industrial secrets are safeguarded; obtain the deletion of your personal information being processed if the processing was based upon your consent, unless one or more exceptions provided for in art. 16 of the LGPD apply; revoke your consent at any time; lodge a complaint related to your personal information with the ANPD (the National Data Protection Authority) or with consumer protection bodies; oppose a processing activity in cases where the processing is not carried out in compliance with the provisions of the law; request clear and adequate information regarding the criteria and procedures used for an automated decision; and request the review of decisions made solely on the basis of the automated processing of your personal information, which affect your interests. These include decisions to define your personal, professional, consumer and credit profile, or aspects of your personality. You will never be discriminated against, or otherwise suffer any sort of detriment, if you exercise your rights.
+## 6. What we do not store (from the code we read)
 
-How to file your request You can file your express request to exercise your rights free from any charge, at any time, by using the contact details provided in this document, or via your legal representative.
+* We do not store card PAN or CVC. Stripe does.
+* cider.sh source has no Google Analytics, Plausible, or similar tag.
+* Saki does not keep a general archive of Discord chat. Starboard copies live in Discord. See the bot policy.
+* This audit did not include the Cider desktop/Android client source (`ciderapp/Cider-2`). We cannot say from this run whether the music client stores playback or library data on Cider servers beyond the license, update, Remote, lyrics, and bug-report paths above.
 
-How and when we will respond to your request We will strive to promptly respond to your requests. In any case, should it be impossible for us to do so, we’ll make sure to communicate to you the factual or legal reasons that prevent us from immediately, or otherwise ever, complying with your requests. In cases where we are not processing your personal information, we will indicate to you the physical or legal person to whom you should address your requests, if we are in the position to do so.
+## 7. Cookies and local storage (summary)
 
-In the event that you file an access or personal information processing confirmation request, please make sure that you specify whether you’d like your personal information to be delivered in electronic or printed form. You will also need to let us know whether you want us to answer your request immediately, in which case we will answer in a simplified fashion, or if you need a complete disclosure instead. In the latter case, we’ll respond within 15 days from the time of your request, providing you with all the information on the origin of your personal information, confirmation on whether or not records exist, any criteria used for the processing and the purposes of the processing, while safeguarding our commercial and industrial secrets.
+| Name | Where | What |
+| --- | --- | --- |
+| `i18n_redirected` | cider.sh | Locale hint. |
+| `nuxt-color-mode` | cider.sh localStorage | Theme. |
+| `CTP-AUTH` | taproom.cider.sh | httpOnly session JWT. |
+| `CTP-SIGNED-IN` | taproom.cider.sh | `1` if a session exists. Not the token. |
+| `signin_attempt` | taproom.cider.sh | Short-lived email-code attempt. |
+| OAuth state cookie | taproom.cider.sh | Random state for Discord / itch / Patreon redirects. |
+| Cloudflare / Turnstile | taproom.cider.sh checkout and gift flows | Bot check. See Cloudflare's policy. |
 
-In the event that you file a rectification, deletion, anonymization or personal information blocking request, we will make sure to immediately communicate your request to other parties with whom we have shared your personal information in order to enable such third parties to also comply with your request – except in cases where such communication is proven impossible or involves disproportionate effort on our side.
+## 8. Retention (only where the code says)
 
-Transfer of personal information outside of Brazil permitted by the law We are allowed to transfer your personal information outside of the Brazilian territory in the following cases:
+| Data | Retention in code |
+| --- | --- |
+| Device-link rows | 10 minutes. |
+| Email/Stripe session cookie | 90 days. |
+| OAuth session cookie | 7 days. |
+| Magic-link rows | `expires` field. Used flag after sign-in. |
+| Cider Remote devices / forget markers | 24 hours. |
+| Cider Remote sessions | 7 days. |
+| Ended listening parties | 7 days. |
+| Hidden lyrics avatars | 30 days. |
+| Sticky-role copies (Saki) | 30 days after leave. See bot policy. |
+| Saki support sessions | Bot policy says 30 days after last activity. Not implemented as a delete in Rise `gcp` as of this audit. |
+| Purchases, gifts, Premier, accounts, access logs, revoked tokens | No expiry job found. Kept while the account/order exists, unless staff or a deletion request changes them. |
+| Stripe records | Stripe's retention. |
 
-When the transfer is necessary for international legal cooperation between public intelligence, investigation and prosecution bodies, according to the legal means provided by the international law; when the transfer is necessary to protect your life or physical security or those of a third party; when the transfer is authorized by the ANPD; when the transfer results from a commitment undertaken in an international cooperation agreement; when the transfer is necessary for the execution of a public policy or legal attribution of public service; when the transfer is necessary for compliance with a legal or regulatory obligation, the carrying out of a contract or preliminary procedures related to a contract, or the regular exercise of rights in judicial, administrative or arbitration procedures.
+## 9. Third parties
 
-For more information, join the [Official Cider Discord Server](https://discord.gg/applemusic).
+| Party | Role |
+| --- | --- |
+| Stripe | Payments, customers, subscriptions, invoices, customer portal. |
+| Cloudflare | cider.sh hosting, Taproom edge IP/country headers, Turnstile. |
+| SMTP provider | Outbound mail. Code default is `smtp.office365.com`. Confirm production. |
+| Discord | OAuth login, community, Saki. |
+| itch.io | OAuth login and some purchases. |
+| Patreon | OAuth login and supporter checks. |
+| Google Cloud | Rise compute, Postgres, Cloud Storage, Cloud CDN. |
+| GitHub | Staff bug reports and in-app reporter issues. |
+| Microsoft | Microsoft Store licenses (Rise `msft_*` tables). |
+| Apple | MusicKit developer tokens Rise fetches for the app. Apple's own Music privacy policy still applies to playback. |
+
+We did not find code that sells your data or that sends support questions to an outside AI company. The bot policy states those points for Saki.
+
+## 10. Your rights
+
+You can ask to see, correct, or delete personal data we hold, subject to law (including GDPR, CCPA for California residents, and LGPD for residents of Brazil).
+
+Email [privacy@cider.sh](mailto:privacy@cider.sh) or [support@cider.sh](mailto:support@cider.sh). For Discord bot data, include your Discord user ID (see the [bot policy](/legal/bot-privacy)). For Taproom, include the account email.
+
+We will need enough information to match the request to an account. We may refuse a request that the law allows us to refuse (for example records we must keep for a paid license, fraud, or a legal duty). We do not charge a fee unless a request is excessive.
+
+California residents can ask what we collected in the last 12 months and ask for deletion, with the same contact path. We did not find an advertising pixel or a "sale of data" integration in these repos. If that is wrong in production config we cannot see, tell us and we will correct this page.
+
+## 11. Changes
+
+We will change the "Last updated" date when this page changes. Check this page for the current text. Where the law requires a new consent, we will ask for it.
+
+## 12. Related documents
+
+* [Discord Bot Privacy Policy](/legal/bot-privacy)
+* [Code of Conduct](/legal/conduct)

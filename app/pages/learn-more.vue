@@ -289,7 +289,7 @@
     {
       title: "Do you collect my data?",
       content:
-        "No! We have a strict no data collection policy. We do not collect any personal data.",
+        "cider.sh has no analytics tag and no first-party account system. Purchases, licenses, and related service data are described in the Privacy Policy at /legal/privacy.",
     },
     {
       title: "Is it free to use?",
