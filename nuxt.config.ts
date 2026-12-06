@@ -1,5 +1,6 @@
 import path from "path";
 import { changelogPrerenderIgnore, changelogRouteRules } from "./shared/changelog-freshness";
+import { LEGAL_PRERENDER_PATHS, legalRouteRules } from "./shared/legal-routes";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -16,6 +17,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       autoSubfolderIndex: false,
+      // Catch-all /legal/[...slug] is not crawled into static HTML on its own.
+      // List the docs so Cloudflare Pages ships privacy.html (not a worker 404).
+      routes: [...LEGAL_PRERENDER_PATHS],
       // Changelog pages read Rise at request time. Baking them at build
       // leaves /changelogs and the header strip stuck on the last deploy.
       ignore: [...changelogPrerenderIgnore],
@@ -129,6 +133,7 @@ export default defineNuxtConfig({
     "/downloads/android": { prerender: true },
     "/learn-more": { prerender: true },
     "/about": { prerender: true },
+    ...legalRouteRules,
     "/remote": { redirect: "/downloads/remote" },
     "/android": { redirect: "/downloads/android" },
     "/marketplace": { redirect: "https://marketplace.cider.sh" },
