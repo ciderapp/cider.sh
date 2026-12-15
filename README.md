@@ -1,4 +1,7 @@
-# Cider website
+<div align="center">
+  <img src="./public/icon.png" width="128" alt="Cider">
+</div>
+<h1 align="center">Cider Website</h1>
 
 This is the source for [cider.sh](https://cider.sh), the website for Cider. It is built with Nuxt, Vue and UnoCSS.
 
