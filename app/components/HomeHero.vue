@@ -18,7 +18,9 @@ function position(index: number) {
 }
 
 function bring(index: number) {
-  if (swapping) return
+  if (index === front.value) return
+  clearTimeout(swapping)
+  clearTimeout(dropping)
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     leaving.value = front.value
     crossing.value = heroShots.findIndex((_, slot) => slot !== index && slot !== front.value)
@@ -267,6 +269,10 @@ onBeforeUnmount(() => {
   z-index: 4;
 }
 
+.home-hero-slot[data-crossing] {
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .home-hero-slot {
     transition: transform 850ms var(--ease-in-out);
@@ -275,13 +281,10 @@ onBeforeUnmount(() => {
   .home-hero-slot[data-leaving] {
     animation: home-hero-leave 850ms ease;
   }
-
-  .home-hero-slot[data-crossing] {
-    animation: home-hero-cross 850ms ease;
-  }
 }
 
-.home-hero-shot {
+.home-hero-shot,
+.home-hero-slot::after {
   animation: home-hero-fade 500ms ease 300ms backwards;
 }
 
@@ -291,7 +294,9 @@ onBeforeUnmount(() => {
   }
 
   .home-hero-slot:nth-child(2) .home-hero-shot,
-  .home-hero-slot:nth-child(4) .home-hero-shot {
+  .home-hero-slot:nth-child(4) .home-hero-shot,
+  .home-hero-slot:nth-child(2)::after,
+  .home-hero-slot:nth-child(4)::after {
     animation: home-hero-fan 1000ms var(--ease-out) 520ms backwards;
   }
 }
@@ -345,25 +350,18 @@ onBeforeUnmount(() => {
   }
 }
 
-@keyframes home-hero-cross {
-  18%,
-  72% {
-    opacity: 0;
-  }
-}
-
 @keyframes home-hero-leave {
   0%,
-  22% {
+  38% {
     opacity: 1;
   }
 
-  46%,
-  56% {
+  48%,
+  52% {
     opacity: 0;
   }
 
-  88%,
+  64%,
   100% {
     opacity: 1;
   }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { androidLine, downloadsHead, itch, microsoftStore, supporter, taproom } from '~/data/downloads'
+import { android, downloadsHead, itch, premier, taproom } from '~/data/downloads'
 
-const description = 'Get the desktop client for Windows, macOS, and Linux.'
+const description = 'Get Cider for Windows, macOS, Linux and Android.'
 
 useSeoMeta({
   title: 'Download Cider',
@@ -50,49 +50,39 @@ useSeoMeta({
           </div>
         </article>
 
-        <article class="downloads-way" aria-labelledby="downloads-microsoft-title">
+        <article class="downloads-way" aria-labelledby="downloads-android-title">
           <div class="downloads-way-head">
-            <h2 id="downloads-microsoft-title" class="downloads-name">{{ microsoftStore.name }}</h2>
-            <p class="downloads-note">{{ microsoftStore.note }}</p>
+            <h2 id="downloads-android-title" class="downloads-name">{{ android.name }}</h2>
+            <p class="downloads-note">{{ android.note }}</p>
           </div>
-          <p class="downloads-text">{{ microsoftStore.text }}</p>
+          <p class="downloads-text">{{ android.text }}</p>
           <div class="downloads-way-foot">
-            <a class="downloads-badge" :href="microsoftStore.href" target="_blank" rel="noopener" :aria-label="microsoftStore.action">
-              <img class="downloads-badge-image only-dark" :src="microsoftStore.badgeOnDark" alt="" width="161" height="44" decoding="async">
-              <img class="downloads-badge-image only-light" :src="microsoftStore.badgeOnLight" alt="" width="161" height="44" decoding="async">
-            </a>
+            <a class="btn btn-large" :href="android.href" target="_blank" rel="noopener">{{ android.action }}</a>
+            <TextLink class="downloads-more" :href="android.morePath">{{ android.more }}</TextLink>
           </div>
         </article>
 
-        <section class="downloads-supporter" aria-labelledby="downloads-supporter-title">
-          <div class="downloads-supporter-about">
-            <h2 id="downloads-supporter-title" class="downloads-name">{{ supporter.name }}</h2>
-            <p class="downloads-text">{{ supporter.lede }}</p>
-            <p class="downloads-supporter-fact">{{ supporter.fact }}</p>
+        <section class="downloads-premier" aria-labelledby="downloads-premier-title">
+          <div class="downloads-premier-about">
+            <h2 id="downloads-premier-title" class="downloads-name">{{ premier.name }}</h2>
+            <p class="downloads-text">{{ premier.lede }}</p>
+            <p class="downloads-premier-fact">{{ premier.fact }}</p>
           </div>
-          <dl class="downloads-tiers">
-            <div v-for="tier in supporter.tiers" :key="tier.amount" class="downloads-tier">
-              <dt class="downloads-tier-amount">
-                {{ tier.amount }}
-                <span class="downloads-tier-more">{{ tier.more }}</span>
+          <dl class="downloads-plans">
+            <div v-for="plan in premier.plans" :key="plan.amount" class="downloads-plan">
+              <dt class="downloads-plan-amount">
+                {{ plan.amount }}
+                <span class="downloads-plan-per">{{ plan.per }}</span>
               </dt>
-              <dd class="downloads-text">{{ tier.gets }}</dd>
+              <dd class="downloads-text">{{ plan.gets }}</dd>
             </div>
           </dl>
-          <ul class="downloads-supporter-links" role="list" aria-label="Where to become a supporter">
-            <li v-for="link in supporter.links" :key="link.label">
-              <a class="btn" :href="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
-            </li>
-          </ul>
+          <div class="downloads-premier-join">
+            <a class="btn" :href="premier.href" target="_blank" rel="noopener">{{ premier.action }}</a>
+          </div>
         </section>
       </div>
     </div>
-
-    <p class="wrap downloads-android">
-      {{ androidLine.before }}
-      <TextLink class="downloads-android-link" :href="androidLine.href">{{ androidLine.link }}</TextLink>
-      {{ androidLine.after }}
-    </p>
   </main>
 </template>
 
@@ -228,24 +218,13 @@ useSeoMeta({
   display: grid;
 }
 
-.downloads-badge {
-  display: block;
-  border-radius: var(--radius-small);
-  transition: transform 160ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .downloads-badge:active {
-    transform: scale(0.97);
+@media (pointer: coarse) {
+  .downloads-more {
+    padding-block: 13px;
   }
 }
 
-.downloads-badge-image {
-  width: auto;
-  height: 46px;
-}
-
-.downloads-supporter {
+.downloads-premier {
   display: grid;
   gap: 24px 16px;
   grid-column: 1 / -1;
@@ -255,53 +234,53 @@ useSeoMeta({
 }
 
 @media (width >= 64rem) {
-  .downloads-supporter {
+  .downloads-premier {
     grid-template-columns: subgrid;
     padding-inline: 0;
   }
 }
 
-.downloads-supporter-about {
+.downloads-premier-about {
   display: grid;
   gap: 12px;
   align-content: start;
 }
 
-.downloads-supporter-fact {
+.downloads-premier-fact {
   color: var(--ink-3);
   font: var(--type-small);
 }
 
-.downloads-tiers {
+.downloads-plans {
   display: grid;
   gap: 24px 16px;
 }
 
 @media (width >= 48rem) {
-  .downloads-tiers {
+  .downloads-plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (width >= 64rem) {
-  .downloads-supporter-about,
-  .downloads-tier {
+  .downloads-premier-about,
+  .downloads-plan {
     padding-inline: var(--pad);
   }
 
-  .downloads-tiers {
+  .downloads-plans {
     grid-template-columns: subgrid;
     grid-column: 2 / -1;
   }
 }
 
-.downloads-tier {
+.downloads-plan {
   display: grid;
   gap: 12px;
   align-content: start;
 }
 
-.downloads-tier-amount {
+.downloads-plan-amount {
   display: flex;
   gap: 8px;
   align-items: baseline;
@@ -311,35 +290,22 @@ useSeoMeta({
   letter-spacing: -0.02em;
 }
 
-.downloads-tier-more {
+.downloads-plan-per {
   color: var(--ink-3);
   font: var(--type-small);
   letter-spacing: normal;
 }
 
-.downloads-supporter-links {
+.downloads-premier-join {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 @media (width >= 64rem) {
-  .downloads-supporter-links {
+  .downloads-premier-join {
     grid-column: 2 / -1;
     padding-inline: var(--pad);
-  }
-}
-
-.downloads-android {
-  margin-top: 56px;
-  color: var(--ink-3);
-  font: var(--type-small);
-  text-align: center;
-}
-
-@media (pointer: coarse) {
-  .downloads-android-link {
-    padding-block: 13px;
   }
 }
 </style>

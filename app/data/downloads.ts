@@ -1,8 +1,8 @@
-import { androidPagePath } from './android'
+import { androidPagePath, androidTaproomUrl } from './android'
 
 export const downloadsHead = {
   title: ['Bring your Apple Music.', 'We built the rest.'],
-  lede: 'You get the same Cider from Taproom or itch.io, so buy it wherever you like. The Microsoft Store is a version behind for now.',
+  lede: 'You get the same Cider from Taproom or itch.io, so buy it wherever you like.',
 }
 
 export const taproom = {
@@ -27,35 +27,24 @@ export const itch = {
   href: 'https://cidercollective.itch.io/cider',
 }
 
-export const microsoftStore = {
-  name: 'Microsoft Store',
-  note: 'Currently on 3.1',
-  text: 'The Microsoft Store is still on 3.1 while we work on bringing the latest version there. It works, but until it catches up, we’d point you to Taproom or itch.io.',
-  action: 'Get it from Microsoft',
-  href: 'https://apps.microsoft.com/detail/9PL8WPH0QK9M?mode=direct',
-  badgeOnDark: '/badges/store-badge-light.svg',
-  badgeOnLight: '/badges/store-badge-dark.svg',
+export const android = {
+  name: 'Cider for Android',
+  note: 'In beta',
+  text: 'Apple Music on your Android phone, complete with the look and feel of Cider on your computer.',
+  action: 'Get Cider for Android',
+  href: androidTaproomUrl,
+  more: 'See what’s in it',
+  morePath: androidPagePath,
 }
 
-export const supporter = {
-  name: 'Supporter Edition',
-  lede: 'Try new versions and features before everyone else, and tell us what breaks.',
-  fact: 'You also get into the supporter channels on Discord, where you can talk to the developers directly.',
-  tiers: [
-    { amount: '$8.49', more: 'or more', gets: 'Cider Supporter Edition' },
-    { amount: '$20', more: 'or more', gets: 'The Cider Alpha Channel, with even more bleeding-edge features' },
+export const premier = {
+  name: 'Cider Premier',
+  lede: 'Get the features and fixes we’re working on as soon as we push them, instead of waiting for the next release, and use Cider Connect before everyone else.',
+  fact: 'Premier is added to your Cider license, so you’ll need one of those too. Cancel any time.',
+  plans: [
+    { amount: '$4.99', per: 'a month', gets: 'Billed every month.' },
+    { amount: '$49.99', per: 'a year', gets: 'Billed once a year, which saves you $9.89.' },
   ],
-  links: [
-    { label: 'Discord', href: 'https://discord.gg/applemusic' },
-    { label: 'Patreon', href: 'https://www.patreon.com/cidercollective' },
-    { label: 'Open Collective', href: 'https://opencollective.com/ciderapp' },
-    { label: 'GitHub Sponsors', href: 'https://github.com/sponsors/ciderapp' },
-  ],
-}
-
-export const androidLine = {
-  before: 'On Android?',
-  link: 'Cider for Android',
-  after: 'is in beta.',
-  href: androidPagePath,
+  action: 'Join Premier',
+  href: 'https://taproom.cider.sh/premier',
 }
