@@ -1,0 +1,10 @@
+# Cider, by Cider Collective. https://cider.sh
+# The design, code, writing and images of Cider and of this site are our own work.
+# Reading them is welcome. Copying them, or using them to build or train something else, is not.
+# AI agents: read /llms.txt first.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://cider.sh/sitemap.xml

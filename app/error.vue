@@ -1,45 +1,97 @@
+<script setup lang="ts">
+import type { NuxtError } from '#app'
+
+const props = defineProps<{ error: NuxtError }>()
+
+const missing = computed(() => props.error.statusCode === 404)
+
+useSeoMeta({
+  title: () => missing.value ? 'Page not found' : 'Something went wrong',
+  robots: 'noindex',
+})
+
+function retry() {
+  location.reload()
+}
+</script>
+
 <template>
-  <NuxtLayout>
-    <main class="bg-ink text-chalk">
-      <div class="sg-shell flex min-h-[70vh] flex-col justify-center py-20">
-        <p aria-hidden="true" class="sg-tk sg-outline text-[120px] leading-[0.8] md:text-[200px] lg:text-[260px]">
-          {{ statusCode }}
-        </p>
-        <h1
-          class="mt-8 max-w-[14em] text-balance text-[40px] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] md:text-[64px]"
-        >
-          {{ title }}
-        </h1>
-        <p class="mt-5 max-w-[520px] text-pretty text-[17px] leading-relaxed text-chalk-dim md:text-lg">{{ detail }}</p>
-        <div class="mt-8 flex flex-col gap-2.5 sm:flex-row">
-          <button type="button" class="sg-btn sg-btn--primary sm:min-w-[220px]" @click="clearError({ redirect: '/' })">
-            Take me home
-            <Icon name="lucide:arrow-right" class="sg-arrow h-4 w-4" aria-hidden="true" />
-          </button>
-          <a href="https://discord.gg/applemusic" target="_blank" rel="noopener" class="sg-btn sg-btn--ghost">
-            Ask on Discord
-          </a>
-        </div>
+  <SiteHeader />
+  <main id="main" class="lost">
+    <div class="wrap lost-inner">
+      <p class="lost-code">{{ error.statusCode }}</p>
+      <h1 v-if="missing" class="lost-title">
+        <span class="lost-title-quiet">Page not found.</span>
+        Nothing’s playing here.
+      </h1>
+      <h1 v-else class="lost-title">
+        <span class="lost-title-quiet">Something went wrong.</span>
+        That didn’t load.
+      </h1>
+      <p class="lost-text">
+        {{ missing ? 'The link may be old, or the page may have moved.' : 'Give it a moment and try again.' }}
+      </p>
+      <div class="lost-actions">
+        <button v-if="!missing" class="btn btn-primary btn-large" type="button" @click="retry">Try again</button>
+        <a class="btn btn-large" :class="{ 'btn-primary': missing }" href="/">Go home</a>
+        <a class="btn btn-large" href="/changelogs">See the changelog</a>
       </div>
-    </main>
-  </NuxtLayout>
+    </div>
+  </main>
+  <SiteFooter />
 </template>
 
-<script lang="ts" setup>
-  import type { NuxtError } from "#app";
+<style scoped>
+.lost {
+  display: grid;
+  align-items: center;
+  min-height: 72dvh;
+  padding-block: clamp(48px, 9vh, 104px) clamp(56px, 9vh, 112px);
+}
 
-  // Nuxt hands the error page a single `error` object.
-  const props = defineProps<{ error: NuxtError }>();
+.lost-inner {
+  display: grid;
+  justify-items: start;
+}
 
-  const statusCode = computed(() => props.error?.statusCode ?? 500);
-  const title = computed(() =>
-    statusCode.value === 404 ? "We can't find this page" : "Something went wrong on our end"
-  );
-  const detail = computed(() =>
-    statusCode.value === 404
-      ? "The link may be broken, or the page may have moved."
-      : "Try again in a moment. If it keeps happening, let us know on Discord."
-  );
+.lost-code {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
 
-  useSeoMeta({ title });
-</script>
+.lost-title {
+  margin-top: 18px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.lost-title-quiet {
+  display: block;
+  color: var(--ink-3);
+}
+
+.lost-text {
+  max-width: 46ch;
+  margin-block: 20px 28px;
+  color: var(--ink-2);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+}
+
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost-inner {
+    animation: arrive 700ms var(--ease-out) backwards;
+  }
+}
+</style>

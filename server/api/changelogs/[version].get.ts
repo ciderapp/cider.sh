@@ -1,24 +1,13 @@
-export default defineCachedEventHandler(async (event) => {
-  const version = getRouterParam(event, "version");
-
-  if (!version) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "Version parameter is required",
-    });
+export default defineEventHandler(async (event) => {
+  const version = getRouterParam(event, 'version', { decode: true }) ?? ''
+  if (version !== 'latest' && !isReleaseVersion(version)) {
+    throw createError({ statusCode: 404, statusMessage: `There is no changelog for ${version}` })
   }
-
   try {
-    return await $fetch(riseChangelogUrl(version));
-  } catch {
-    throw createError({
-      statusCode: 404,
-      statusMessage: `Changelog for version ${version} not found`,
-    });
+    return await fetchRelease(version)
   }
-}, {
-  // Release pages render on the server now; cache so link-heavy pages do not hammer Rise.
-  name: "rise-changelog",
-  getKey: (event) => getRouterParam(event, "version") ?? "none",
-  ...riseChangelogCacheOptions,
-});
+  catch (error: unknown) {
+    if (riseStatus(error) === 404) throw createError({ statusCode: 404, statusMessage: `There is no changelog for ${version}` })
+    throw createError({ statusCode: 502, statusMessage: `Rise did not return the changelog for ${version}`, cause: error })
+  }
+})

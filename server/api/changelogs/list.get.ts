@@ -1,13 +1,8 @@
-export default defineCachedEventHandler(async () => {
+export default defineEventHandler(async () => {
   try {
-    return await $fetch(riseChangelogUrl("list"));
-  } catch {
-    throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to fetch changelogs list",
-    });
+    return await fetchReleaseList()
   }
-}, {
-  name: "rise-changelog-list",
-  ...riseChangelogCacheOptions,
-});
+  catch (error: unknown) {
+    throw createError({ statusCode: 502, statusMessage: 'Rise did not return the changelog list', cause: error })
+  }
+})

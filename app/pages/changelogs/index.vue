@@ -1,185 +1,210 @@
+<script setup lang="ts">
+import type { Release, ReleaseSummary } from '#shared/types/changelog'
+import { knownReleaseDates } from '~/data/release-dates'
+
+const description = 'Every release of Cider and what changed in it, with search across all of them.'
+
+useSeoMeta({
+  title: 'Cider changelog',
+  description,
+  ogTitle: 'Cider changelog',
+  ogDescription: description,
+})
+
+const route = useRoute()
+const router = useRouter()
+
+const { data, refresh } = await useAsyncData('changelog-index', async () => {
+  const [releases, latest] = await Promise.all([
+    $fetch<ReleaseSummary[]>('/api/changelogs/list'),
+    $fetch<Release>('/api/changelogs/latest'),
+  ])
+  return { releases, latest }
+})
+
+const event = useRequestEvent()
+if (event && !data.value) setResponseStatus(event, 503)
+
+const dates = computed(() => releaseDates(data.value?.releases ?? [], knownReleaseDates))
+const earlier = computed(() => data.value?.releases.filter(release => release.version !== data.value?.latest.version) ?? [])
+const latestDate = computed(() => {
+  const day = dates.value.get(data.value?.latest.version ?? '')
+  return day === undefined ? undefined : formatReleaseDate(day)
+})
+
+function asked(): string {
+  return typeof route.query.q === 'string' ? route.query.q : ''
+}
+
+const query = ref(asked())
+const searching = computed(() => query.value.trim().length >= 2)
+const { load, retry, retrying, find, failed, limit } = useChangelogSearch()
+const hits = computed(() => searching.value ? find(query.value) : undefined)
+
+const fresh = ref(true)
+
+const field = useTemplateRef('field')
+const results = useTemplateRef('results')
+let writing: ReturnType<typeof setTimeout> | undefined
+let written = asked()
+
+async function write() {
+  clearTimeout(writing)
+  const words = query.value.trim()
+  if (router.currentRoute.value.path !== route.path || words === asked()) return
+  written = words
+  await router.replace({ query: words ? { q: words } : {} })
+}
+
+watch(query, (typed) => {
+  fresh.value = false
+  if (typed.trim()) load()
+  clearTimeout(writing)
+  // a replace that a newer navigation overtakes resolves, it does not reject
+  writing = setTimeout(() => void write(), 300)
+})
+
+// our own write lands late and must not overwrite what was typed since
+watch(asked, (words) => {
+  if (words === written) return
+  written = words
+  query.value = words
+})
+
+async function openFirst() {
+  const first = hits.value?.[0]?.item
+  if (!first) return
+  await write()
+  await navigateTo({ path: `/changelogs/${first.version}`, hash: first.anchor ? `#${first.anchor}` : '' })
+}
+
+onMounted(() => {
+  if (searching.value) load()
+})
+
+// a write still pending would start its own navigation and cancel this one
+onBeforeRouteLeave(() => clearTimeout(writing))
+onBeforeUnmount(() => clearTimeout(writing))
+</script>
+
 <template>
-  <main class="bg-ink text-chalk">
-    <SitePageHeader
-      eyebrow="Changelog"
-      title="What's new in Cider"
-      description="Stay up to date with the latest Cider releases, news, updates, and resources."
-    />
+  <main id="main" class="changelog">
+    <div class="wrap">
+      <header class="changelog-head">
+        <h1 class="changelog-title">
+          <span class="changelog-title-quiet">We ship a lot.</span>
+          Here is all of it.
+        </h1>
+        <ChangelogSearch
+          ref="field"
+          v-model="query"
+          class="changelog-find"
+          @reach="load"
+          @down="results?.focusFirst()"
+          @submit="openFirst"
+        />
+      </header>
 
-    <section class="sg-shell py-12 md:py-16 lg:py-20" aria-label="Releases">
-      <NuxtLink
-        v-if="latest"
-        :to="latest.path"
-        class="sg-focus group grid overflow-hidden rounded-[20px] border border-ink-line bg-ink-panel transition-colors hover:border-ink-edge lg:grid-cols-2"
-      >
-        <div class="relative aspect-[16/9] overflow-hidden bg-ink-raised lg:aspect-auto lg:min-h-[380px]">
-          <SiteReleaseArt
-            :image="latest.image"
-            :version="latest.version"
-            :alt="latest.title"
-            loading="eager"
-            class="absolute inset-0"
-          />
-          <span class="absolute left-4 top-4 rounded-full bg-signal px-3 py-1.5 font-label text-[11px] font-semibold text-ink">
-            Latest
-          </span>
-        </div>
-        <div class="flex flex-col p-6 md:p-10">
-          <p v-if="latest.date" class="font-label text-xs text-chalk-mute">{{ latest.date }}</p>
-          <h2 class="mt-3 text-[40px] font-extrabold uppercase leading-[0.9] tracking-[-0.045em] md:text-[56px]">
-            {{ latest.title }}
-          </h2>
-          <p v-if="latest.summary" class="mt-4 text-pretty text-[17px] leading-relaxed text-chalk-dim md:text-lg">
-            {{ latest.summary }}
-          </p>
-          <ul v-if="latest.tags.length" class="mt-5 flex flex-wrap gap-2">
-            <li
-              v-for="tag in latest.tags"
-              :key="tag"
-              class="inline-flex h-7 items-center rounded-full border border-ink-edge px-3 font-label text-[11px] text-chalk-dim"
-            >
-              {{ tag }}
-            </li>
-          </ul>
-          <span
-            class="mt-auto inline-flex items-center gap-2 pt-8 font-label text-xs text-chalk transition-colors group-hover:text-signal"
-          >
-            Read the release notes
-            <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-        </div>
-      </NuxtLink>
-
-      <template v-if="earlier.length">
-        <h2 class="mt-14 font-label text-xs text-chalk-mute md:mt-20">Earlier releases</h2>
-        <ul class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          <li v-for="release in earlier" :key="release.path">
-            <NuxtLink
-              :to="release.path"
-              no-prefetch
-              class="sg-focus group flex h-full flex-col overflow-hidden rounded-[20px] border border-ink-line bg-ink-panel transition-colors hover:border-ink-edge"
-            >
-              <div class="aspect-[16/9] overflow-hidden bg-ink-raised">
-                <SiteReleaseArt :image="release.image" :version="release.version" :alt="release.title" />
-              </div>
-              <div class="flex flex-1 flex-col p-5 md:p-6">
-                <p v-if="release.date" class="font-label text-xs text-chalk-mute">{{ release.date }}</p>
-                <h3 class="mt-2 text-xl font-bold tracking-[-0.02em] md:text-2xl">{{ release.title }}</h3>
-                <p v-if="release.summary" class="mt-2 line-clamp-2 text-[15px] leading-relaxed text-chalk-dim">
-                  {{ release.summary }}
-                </p>
-              </div>
-            </NuxtLink>
-          </li>
-        </ul>
-      </template>
-    </section>
+      <ChangelogSearchHits
+        v-if="searching"
+        ref="results"
+        class="changelog-body"
+        :hits="hits"
+        :query="query"
+        :limit="limit"
+        :failed="failed"
+        :retrying="retrying"
+        @leave="field?.focus()"
+        @retry="retry"
+        @pointerdown="write"
+        @focusin="write"
+      />
+      <div v-else-if="data" class="changelog-body changelog-browse" :data-fresh="fresh || undefined">
+        <ChangelogLatest :release="data.latest" :date="latestDate" />
+        <ChangelogList class="changelog-earlier" :releases="earlier" :dates="dates" />
+      </div>
+      <div v-else class="changelog-body changelog-down">
+        <p class="changelog-down-text">The changelog is not loading right now. Nothing is wrong on your side.</p>
+        <button class="btn" type="button" @click="refresh()">Try again</button>
+      </div>
+    </div>
   </main>
 </template>
 
-<script lang="ts" setup>
-  definePageMeta({ title: "Changelogs" });
-  const site = useSiteConfig();
+<style scoped>
+.changelog {
+  min-height: 80dvh;
+  padding-block: clamp(48px, 9vh, 104px) clamp(56px, 9vh, 112px);
+}
 
-  useSeoMeta({
-    title: "Changelogs",
-    description: "Stay up to date with the latest Cider releases, news, updates, and resources.",
-    ogTitle: "Changelogs",
-    ogDescription: "Stay up to date with the latest Cider releases, news, updates, and resources.",
-    twitterTitle: "Changelogs",
-    twitterDescription: "Stay up to date with the latest Cider releases, news, updates, and resources.",
-    ogImage: `${site.url}/og/changelogs.png`,
-    ogImageWidth: 1200,
-    ogImageHeight: 630,
-    twitterImage: `${site.url}/og/changelogs.png`,
-  });
+.changelog-head {
+  display: grid;
+  gap: 28px;
+}
 
-  defineOgImageComponent("OgShareCard", {
-    layout: "secondary",
-    title: "Changelogs",
-    description: "What's new in Cider: releases and notes.",
-    footer: "cider.sh/changelogs",
-    icon: "/og-icons/changelogs.png",
-    site: "cider",
-  });
-
-  interface RiseChangelogListItem {
-    version: string;
-    shortDesc: string;
-    thumbnail?: string;
-    lastUpdated: number;
+@media (width >= 64rem) {
+  .changelog-head {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+    gap: 40px;
+    align-items: end;
   }
+}
 
-  interface RiseChangelogListResponse {
-    changelogs: RiseChangelogListItem[];
-    total: number;
+.changelog-title {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.6vw, 84px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .changelog-title {
+    animation: arrive 700ms var(--ease-out) backwards;
   }
+}
 
-  interface RiseChangelogDetail {
-    shortDesc: string;
-    longDesc: string;
-    thumbnail?: string;
-    highlights: Array<{
-      name: string;
-      desc: string;
-      icon: string;
-    }>;
-    version: string;
-    lastUpdated: number;
+.changelog-title-quiet {
+  display: block;
+  color: var(--ink-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .changelog-find {
+    animation: arrive 700ms var(--ease-out) 90ms backwards;
   }
+}
 
-  interface Release {
-    date: string;
-    title: string;
-    summary: string;
-    image?: string;
-    path: string;
-    tags: string[];
-    version: string;
+@media (width >= 64rem) {
+  .changelog-find {
+    margin-bottom: 8px;
   }
+}
 
-  const freshness = payloadDuringHydration();
+.changelog-body {
+  margin-top: clamp(36px, 6vh, 64px);
+}
 
-  const { data: changelogsList } = await useAsyncData(
-    "changelogs-list",
-    () => $fetch<RiseChangelogListResponse>("/api/changelogs/list"),
-    freshness
-  );
+@media (prefers-reduced-motion: no-preference) {
+  .changelog-browse[data-fresh] {
+    animation: arrive 800ms var(--ease-out) 180ms backwards;
+  }
+}
 
-  const { data: latestChangelog } = await useAsyncData(
-    "latest-changelog",
-    async () => {
-      try {
-        return await $fetch<RiseChangelogDetail>("/api/changelogs/latest");
-      } catch (error) {
-        console.error("Failed to fetch latest changelog:", error);
-        return null;
-      }
-    },
-    freshness
-  );
+.changelog-earlier {
+  margin-top: clamp(56px, 9vh, 104px);
+}
 
-  const releases = computed<Release[]>(() =>
-    (changelogsList.value?.changelogs ?? []).map((changelog) => ({
-      date: new Date(changelog.lastUpdated).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
-      title: `Cider ${changelog.version}`,
-      summary: changelog.shortDesc,
-      image: changelog.thumbnail,
-      path: `/changelogs/${changelog.version}`,
-      tags: [],
-      version: changelog.version,
-    }))
-  );
+.changelog-down {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
 
-  const latest = computed<Release | undefined>(() => {
-    const first = releases.value[0];
-    if (!first || !latestChangelog.value) return undefined;
-    return { ...first, tags: latestChangelog.value.highlights?.map((h) => h.name) ?? [] };
-  });
-
-  const earlier = computed(() => (latest.value ? releases.value.slice(1) : releases.value));
-</script>
+.changelog-down-text {
+  color: var(--ink-2);
+  font: var(--type-statement);
+  letter-spacing: var(--type-statement-track);
+}
+</style>

@@ -1,24 +1,18 @@
-interface LatestRelease {
-  version: string;
-  shortDesc: string;
-}
+import type { Release } from '#shared/types/changelog'
 
-/**
- * Latest Cider release from Rise, shared by the header's release strip.
- * Resolves to null when Rise is unreachable so the strip just hides.
- */
+const PATIENCE_MS = 2000
+
 export function useLatestRelease() {
-  return useAsyncData(
-    "latest-release",
-    async () => {
-      try {
-        const response = await $fetch<LatestRelease>("/api/changelogs/latest");
-        return { version: response.version, shortDesc: response.shortDesc };
-      } catch (error) {
-        console.error("Failed to fetch latest release:", error);
-        return null;
-      }
-    },
-    payloadDuringHydration()
-  );
+  return useAsyncData('latest-release', async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const late = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Rise took too long to name the latest release')), PATIENCE_MS)
+    })
+    try {
+      return await Promise.race([$fetch<Release>('/api/changelogs/latest'), late])
+    }
+    finally {
+      clearTimeout(timer)
+    }
+  }, { pick: ['version', 'shortDesc'] })
 }
