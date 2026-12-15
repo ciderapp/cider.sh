@@ -11,7 +11,7 @@ const organization = `${siteUrl}/#organization`
 
 const embed = {
   component: {
-    // container > section (text and the mark) > row of link buttons
+    // container > section (text and the mark) > row with the download button
     type: 17,
     components: [
       {
@@ -23,9 +23,6 @@ const embed = {
         type: 1,
         components: [
           { type: 2, style: 5, label: 'Download', url: `${siteUrl}/downloads` },
-          { type: 2, style: 5, label: 'Android', url: `${siteUrl}/downloads/android` },
-          { type: 2, style: 5, label: 'Changelog', url: `${siteUrl}/changelogs` },
-          { type: 2, style: 5, label: 'Discord', url: 'https://discord.gg/applemusic' },
         ],
       },
     ],
