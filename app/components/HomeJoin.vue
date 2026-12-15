@@ -64,7 +64,7 @@ const lobes: StageLobe[] = [
       <div class="home-join-window">
         <HeroShot name="playlist-dark" light="playlist-light" :alt="alt" />
       </div>
-      <ShotCrop class="home-join-crop" name="playlist-dark" light="playlist-light" :alt="alt" sizes="222vw" />
+      <ShotCrop class="home-join-crop glaze" name="playlist-dark" light="playlist-light" :alt="alt" sizes="200vw" />
     </div>
   </section>
 </template>
@@ -196,12 +196,14 @@ const lobes: StageLobe[] = [
 }
 
 .home-join-crop {
-  --x0: 360;
-  --x1: 1260;
-  --y0: 50;
+  --tint: #9db0cc;
+  --x0: 344;
+  --x1: 1300;
+  --y0: 0;
   --y1: 596;
-  position: relative;
   display: block;
+  margin-inline: var(--gutter);
+  border-radius: var(--radius-shot) var(--radius-shot) 0 0;
 }
 
 @media (width >= 48rem) {
