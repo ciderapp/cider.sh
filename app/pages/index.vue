@@ -16,7 +16,7 @@ const embed = {
     components: [
       {
         type: 9,
-        components: [{ type: 10, content: '## Cider\nThe Apple Music app a few of us wanted to use.\nFor Windows, macOS, Linux and Android. $8.49, once.' }],
+        components: [{ type: 10, content: '## Cider\nAn Apple Music app for Windows, macOS, Linux and Android. $8.49, once.' }],
         accessory: { type: 11, media: { url: `${siteUrl}/icon.png` }, description: 'The Cider mark' },
       },
       {
