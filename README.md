@@ -25,9 +25,9 @@ Do not use `CF_PAGES_URL` for production SEO. That variable is the per-deploy `*
 
 ## Changelogs
 
-Release notes are markdown files in [`ciderapp/Cider-2`](https://github.com/ciderapp/Cider-2/tree/main/changelogs). [Rise](https://rise.cider.sh) copies those files into its database on process start or when something calls `POST /api/v1/changelogs/refresh`. This site then reads Rise (`/api/changelogs/list`, `/latest`, `/:version`).
+Release notes are markdown files in [`ciderapp/Cider-2`](https://github.com/ciderapp/Cider-2/tree/main/changelogs). [Rise](https://rise.cider.sh) copies those files into its database on process start, on its own hourly sync (`RISE_CHANGELOG_REFRESH_INTERVAL`), and whenever something calls `POST /api/v1/changelogs/refresh`. A push to `changelogs/` in Cider-2 calls that endpoint right away. This site then reads Rise (`/api/changelogs/list`, `/latest`, `/:version`).
 
-`/changelogs` and `/changelogs/**` are not prerendered. They use Nitro SWR (60 seconds) so new Rise entries show up without a Cloudflare Pages rebuild. Marketing pages stay prerendered; the header release strip refetches after hydration.
+`/changelogs` and `/changelogs/**` are not prerendered. They use Nitro SWR (60 seconds) so new Rise entries show up without a Cloudflare Pages rebuild. Marketing pages stay prerendered. The header release strip stays mounted across navigation, so on a prerendered page it refetches from Rise once the app is ready instead of keeping the build-time version.
 
 The `Refresh changelogs` GitHub Action runs hourly (and on `workflow_dispatch` / `repository_dispatch` type `changelog-updated`) and calls `scripts/refresh-changelogs.mjs`.
 
