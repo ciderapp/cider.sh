@@ -67,3 +67,13 @@ test("latest-release and changelog pages refetch after hydration", () => {
   assert.match(index, /payloadDuringHydration\(/);
   assert.match(detail, /payloadDuringHydration\(/);
 });
+
+test("header strip refetches on prerendered pages instead of keeping the build payload", () => {
+  const latest = read("app/composables/useLatestRelease.ts");
+  const helper = read("app/composables/usePayloadDuringHydration.ts");
+
+  assert.match(latest, /nuxtApp\.payload\.prerenderedAt/);
+  assert.match(latest, /onNuxtReady\(\(\) => release\.refresh\(\)\)/);
+  assert.match(helper, /refresh:manual/);
+  assert.doesNotMatch(helper, /cause === "refresh"\)/);
+});
