@@ -11,11 +11,16 @@ on:
 jobs:
   refresh:
     name: Sync Rise and verify latest
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
 
       - name: Refresh Rise from Cider-2 changelogs
         env:
